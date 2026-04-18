@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Age Calculator | Death_Bro_0 Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0b1e;
+            --card-bg: #16172d;
+            --accent-purple: #7c4dff;
+            --accent-cyan: #00bcd4;
+            --text-main: #fff;
+            --text-secondary: #b0b0cc;
+            --gold: #FFD700;
+            --magenta: #ff00ff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+        }
+
+        .app-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            width: 380px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 
+                        0 0 15px rgba(111, 66, 193, 0.2); /* Soft violet glow */
+            border: 1px solid rgba(255, 255, 255, 0.05); /* Very subtle border */
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .app-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .app-header {
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 20px;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, var(--accent-purple), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px rgba(111, 66, 193, 0.5);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-label {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 300;
+        }
+
+        input[type="date"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--accent-cyan);
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-main);
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        input[type="date"]:focus {
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        /* Customize date picker icon for modern look */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1); /* Makes it white */
+            cursor: pointer;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(124, 77, 255, 0.3);
+        }
+
+        .calculate-btn:hover {
+            box-shadow: 0 6px 25px rgba(124, 77, 255, 0.5);
+            transform: scale(1.02);
+        }
+
+        .calculate-btn::after {
+            content: '';
+            position: absolute;
+            width: 100%; height: 100%;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+            top: 0; left: -100%;
+            transition: 0.5s;
+        }
+
+        .calculate-btn:hover::after {
+            left: 100%;
+        }
+
+        #result {
+            display: none;
+            margin-top: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .result-item {
+            background: rgba(255, 255, 255, 0.03); /* Glass effect */
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: 0.3s;
+        }
+
+        .result-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .result-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .result-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--magenta);
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+        }
+
+        .total-survive {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.05), rgba(255, 255, 255, 0.02));
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--gold);
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .total-label {
+            color: var(--text-main);
+            font-size: 16px;
+            font-weight: 400;
+            margin-bottom: 5px;
+        }
+
+        .total-value {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--gold);
+            text-shadow: 0 0 15px var(--gold);
+        }
+
+        .current-date {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 15px;
+            opacity: 0.8;
+        }
+
+        /* Footer Signature */
+        .footer-sig {
+            margin-top: 30px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .footer-sig a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .footer-sig a:hover {
+            text-shadow: 0 0 8px var(--gold);
+            color: #fff;
+        }
+
+        /* Pulsing background effect */
+        .glow {
+            position: fixed;
+            top: -50vh; left: -50vw;
+            width: 200vw; height: 200vh;
+            background: radial-gradient(circle, rgba(124, 77, 255, 0.1) 0%, rgba(10, 11, 30, 0) 70%);
+            z-index: 1;
+            pointer-events: none;
+            animation: pulse 10s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="glow"></div> <div class="container">
+    <div class="app-card">
+        <div class="app-header">Premium Age Calculator</div>
+        
+        <div class="input-group">
+            <label class="input-label" for="dob">Date of Birth:</label>
+            <input type="date" id="dob">
+        </div>
+
+        <button class="calculate-btn" onclick="calculateAge()">Calculate Precise Age</button>
+
+        <div id="result">
+            <div class="result-grid">
+                <div class="result-item">
+                    <div class="result-label">Years</div>
+                    <div class="result-value" id="res-years">26</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">Months</div>
+                    <div class="result-value" id="res-months">3</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">Days</div>
+                    <div class="result-value" id="res-days">17</div>
+                </div>
+            </div>
+
+            <div class="total-survive">
+                <div class="total-label">TOTAL DAYS SURVIVED</div>
+                <div class="total-value" id="total-days">9,605 Days</div>
+            </div>
+
+            <p class="current-date" id="calculation-date">
+                Calculated using real-time global date: <span id="today-date">--</span>
+            </p>
+        </div>
+
+        <div class="footer-sig">
+            Created with precision by <a href="https://t.me/death_bro_0" target="_blank">(death_bro_0)</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function calculateAge() {
+        const dobInput = document.getElementById('dob').value;
+        const resultDiv = document.getElementById('result');
+        
+        if (!dobInput) {
+            alert("Please select a date first!");
+            return;
+        }
+
+        const dob = new Date(dobInput);
+        const today = new Date();
+
+        // 1. Precise Age Calculation (Y/M/D)
+        let years = today.getFullYear() - dob.getFullYear();
+        let months = today.getMonth() - dob.getMonth();
+        let days = today.getDate() - dob.getDate();
+
+        // Adjust if current month/day is before birth month/day
+        if (months < 0 || (months === 0 && days < 0)) {
+            years--;
+            months += (months < 0) ? 12 : 0;
+        }
+
+        if (days < 0) {
+            // Get last day of the previous month
+            const previousMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+            days += previousMonth.getDate();
+            months--;
+            if (months < 0) {
+                months = 11;
+            }
+        }
+
+        // 2. Total Days Calculation (Total Survive)
+        const timeDiff = today.getTime() - dob.getTime();
+        const rawTotalDays = Math.floor(timeDiff / (1000 * 3600 * 24));
+        const totalDaysStr = rawTotalDays.toLocaleString() + " Days";
+
+        // 3. Update UI
+        resultDiv.style.display = "block";
+        document.getElementById('res-years').textContent = years;
+        document.getElementById('res-months').textContent = months;
+        document.getElementById('res-days').textContent = days;
+        document.getElementById('total-days').textContent = totalDaysStr;
+        
+        // Show current calculation date
+        document.getElementById('today-date').textContent = today.toDateString();
+    }
+</script>
+
+</body>
+</html>
